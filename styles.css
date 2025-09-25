@@ -1,0 +1,130 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+body.dark {
+  background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+  color: #f1f1f1;
+}
+
+/* Header */
+header {
+  background: #4a90e2;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+.controls {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.controls input, .controls select, .controls button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+body.dark .controls input,
+body.dark .controls select,
+body.dark .controls button {
+  background: #333;
+  color: #f1f1f1;
+}
+
+/* Products */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.product-card:hover { transform: scale(1.05); }
+.product-card img {
+  max-width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+body.dark .product-card {
+  background: #2a2a2a;
+  color: #f1f1f1;
+}
+
+/* Cart */
+.cart {
+  position: fixed;
+  right: 20px;
+  top: 60px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  width: 300px;
+  z-index: 1000;
+}
+.cart.hidden { display: none; }
+body.dark .cart { background: #2a2a2a; }
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal.hidden { display: none; }
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 320px;
+}
+.modal-content img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+body.dark .modal-content { background: #333; color: #f1f1f1; }
+
+/* Modal Image Arrows */
+.modal-image-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+.arrow-btn:hover { background: rgba(0,0,0,0.8); }
+#prev-img { left: -40px; }
+#next-img { right: -40px; }
